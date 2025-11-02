@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  /* Figma-based color system - Exact specifications */
+  --color-background: #000922; /* page background */
+  --color-foreground: #e7edf1; /* normal text colors */
+  --color-card: #000922;
+  --color-card-foreground: #e7edf1;
+  --color-popover: #000922;
+  --color-popover-foreground: #e7edf1;
+  --color-primary: #3b349e; /* buttons background */
+  --color-primary-foreground: #e7edf1;
+  --color-secondary: #1f2937;
+  --color-secondary-foreground: #e7edf1;
+  --color-muted: rgba(17, 24, 39, 0.5);
+  --color-muted-foreground: #b3bcc7;
+  --color-table-header: #111827;
+  --color-accent: #1f2937;
+  --color-accent-foreground: #e7edf1;
+  --color-destructive: #f54d4d; /* danger color */
+  --color-destructive-foreground: #e7edf1;
+  --color-success: #36d19a; /* success background */
+  --color-success-foreground: #e7edf1;
+  --color-border: #1c273f; /* input fields borders color #11182780 (50%) */
+  --color-input: rgba(17, 24, 39, 0.5); /* input fields background #1c273f */
+  --color-ring: rgba(17, 24, 39, 0.5);
+  --color-light: #ffffff;
+  --color-generic-white: #fbfbfd;
+  --color-neutral-600: #4b5563;
+  /* Border radius tokens */
+  --radius: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  /* Font families */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  /* Font weights rems */
+  --text-4xl: 3.125em; /* 50px */
+  --text-3xl: 2.5em; /* 40px */
+  --text-2xl: 2.25em; /* 36px */
+  --text-xl: 1.5em; /* 24px */
+  --text-lg: 1.25em; /* 20px */
+  --text-md: 1em; /* 16px */
+  --text-sm: 0.875em; /* 14px */
+  --text-xs: 0.75em; /* 12px */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-generic-white);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  /* Custom component classes following Tailwind v4 patterns */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-opacity duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-destructive text-destructive-foreground hover:opacity-90 transition-opacity duration-200;
+  }
+
+  .btn-success {
+    @apply bg-success text-success-foreground hover:opacity-90 transition-opacity duration-200;
+  }
+
+  .input-field {
+    @apply bg-input text-foreground border border-border rounded-md;
+  }
+
+  .input-field::placeholder {
+    color: var(--color-generic-white); /* input placeholder colors from Figma */
+  }
+
+  /* Default input placeholder styling */
+  input::placeholder {
+    color: var(--color-generic-white); /* input placeholder colors from Figma */
+  }
+
+  /* Font utilities */
+  .font-secondary {
+    font-family: var(--font-secondary);
+  }
+}
